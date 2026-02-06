@@ -18,16 +18,16 @@ fn niam() {
     let input = "<dna> ::= <base> | <base> <dna>
     <base> ::= 'A' | 'C' | 'G' | 'T'";
     let grammar: Grammar = input.parse().unwrap();
+    let parser = grammar.build_parser().unwrap();
+    let mat: GrammarMat = GrammarMat::from_parser(parser);
 
     let sentence = "GATTACA";
 
-    let mut parse_trees = grammar.parse_input(sentence);
+    let mut parse_trees = mat.parser.parse_input(sentence);
     match parse_trees.next() {
         Some(parse_tree) => println!("{}", parse_tree),
         _ => println!("Grammar could not parse sentence"),
     }
-
-    let mat: GrammarMat = GrammarMat { grammar: &grammar };
 
     mat.check_membership("GATTACAB");
     println!("{}", mat.check_membership("GATTACA"));
@@ -66,9 +66,9 @@ fn main() {
     let input = preffix_cfg.to_bnf();
 
     let grammar: Grammar = input.parse().unwrap();
+    let mat: GrammarMat = GrammarMat::new(&grammar).unwrap();
 
     let sentence = "a";
-    let mat: GrammarMat = GrammarMat { grammar: &grammar };
 
     mat.check_membership(sentence);
 
@@ -90,9 +90,8 @@ fn main() {
     let input = cfg.to_bnf();
 
     let grammar: Grammar = input.parse().unwrap();
+    let mat: GrammarMat = GrammarMat::new(&grammar).unwrap();
     let sentence = "gattaca";
-
-    let mat: GrammarMat = GrammarMat { grammar: &grammar };
 
     println!("{}", mat.check_membership("gattaca"));
     println!("{:#?}", grammar.generate());
